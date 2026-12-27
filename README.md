@@ -8,15 +8,17 @@ I'm Shivansh, a software engineer at [Univest](https://univest.in), an Indian in
 
 Backend and full stack at Univest: Java and Spring Boot underneath, React in the internal tools.
 
+<p><picture><source media="(max-width: 600px)" srcset="assets/algo-narrow.svg"><img src="assets/algo.svg" width="100%" alt="Algo trading at Univest: an illustrative strategy curve running from backtest into live, with a basket of strategies switched on and off, orders filling and open positions."></picture></p>
 <p><picture><source media="(max-width: 600px)" srcset="assets/work-1-narrow.svg"><img src="assets/work-1.svg" width="100%" alt="Support and sales CRM: leads pass through a router into weighted agent queues. Mutual-fund investing: lumpsum, SIP, switch and redeem orders travel in a SOAP envelope to BSE StarMF and a status comes back."></picture></p>
 <p><picture><source media="(max-width: 600px)" srcset="assets/work-2-narrow.svg"><img src="assets/work-2.svg" width="100%" alt="Reconciliation: rows from the registrar feed compared with our books, with a units mismatch and a NAV mismatch flagged. Ads rule engine: conditions joined by OR and AND decide whether an ad is shown."></picture></p>
 <p><picture><source media="(max-width: 600px)" srcset="assets/work-3-narrow.svg"><img src="assets/work-3.svg" width="100%" alt="One-tap sign-in: one tap first, OTP if it fails, with a kill switch and cohorts. F&amp;O ban list: two feeds are cross-checked and the list is published at 08:00 IST, skipping holidays."></picture></p>
-<p><picture><source media="(max-width: 600px)" srcset="assets/work-4-narrow.svg"><img src="assets/work-4.svg" width="100%" alt="Market data: one-minute candles roll up into larger candles; a live price goes stale after five seconds. Algo trading: basket, plan, orders and positions."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/market-narrow.svg"><img src="assets/market.svg" width="100%" alt="Market data: one-minute candles roll up into larger candles; a live price goes stale after five seconds."></picture></p>
 
 <details>
 <summary>The same eight systems, in words</summary>
 <br>
 
+- **Algo trading.** Strategies grouped into baskets, from backtest to live orders, positions and P&L, plus the CMS screens the team runs them from.
 - **Support and sales CRM.** Weighted queues decide which agent gets which lead, when to follow up and when to stop calling. Millions of tickets run through it.
 - **Mutual-fund investing.** Lumpsum, SIP, switch and redemption orders through BSE StarMF, on a SOAP client I wrote by hand.
 - **Reconciliation.** Reads the KFintech and CAMS feeds and shows which folio, unit or NAV disagrees with our books.
@@ -24,7 +26,6 @@ Backend and full stack at Univest: Java and Spring Boot underneath, React in the
 - **One-tap sign-in.** OTPless first, a normal OTP as the fallback, rolled out by cohort behind a kill switch.
 - **F&O ban list.** Two independent feeds, cross-checked and published at 08:00 IST. It knows the market holidays.
 - **Market data.** A candle pipeline from one minute up to monthly, and live-price trade cards over STOMP that refuse a price older than five seconds.
-- **Algo trading.** Strategy baskets, plans, orders and positions, plus the CMS screens the team runs them from.
 
 </details>
 
@@ -36,13 +37,11 @@ Click a picture to open the project.
 <p><a href="https://github.com/shivansh179/vaani-app"><picture><source media="(max-width: 600px)" srcset="assets/vaani-narrow.svg"><img src="assets/vaani.svg" width="100%" alt="Vaani: a phone recording a conversation, and the result with a sample Hindi and English transcript, a summary and a task. Opens the app&#x27;s code."></picture></a></p>
 <p><picture><source media="(max-width: 600px)" srcset="assets/teacher-narrow.svg"><img src="assets/teacher.svg" width="100%" alt="AI Teacher: a blackboard with a chalk lesson on Pythagoras, a speaker icon, and a student&#x27;s doubt in a speech bubble."></picture></p>
 <p><a href="https://www.ylootrips.com"><picture><source media="(max-width: 600px)" srcset="assets/yloo-narrow.svg"><img src="assets/yloo.svg" width="100%" alt="Yloo Trips: a trip ticket with a part-payment bar, paid now and the rest later. Opens ylootrips.com."></picture></a></p>
-<p><a href="https://pre-new-frontend.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/prenew-narrow.svg"><img src="assets/prenew.svg" width="100%" alt="Prenew365: a car with numbered inspection points, an evaluation checklist and a dealer auction with rising bids. Opens the site."></picture></a></p>
 
 - **BeSpoke.** Interior design, enquiry to invoice. Spring Boot, Next.js, two Flutter apps. [bespokedesign.in](https://bespokedesign.in) · [partner app code](https://github.com/shivansh179/BeSpoke-Partner)
 - **Vaani.** Hindi and English conversations in; transcript, speakers, summary and tasks out. Flutter, FastAPI, Claude. Code: [app](https://github.com/shivansh179/vaani-app) · [backend](https://github.com/shivansh179/vaani-backend) · [website](https://github.com/shivansh179/vaani-web)
 - **AI Teacher.** A blackboard that writes and speaks lessons, and takes doubts mid-lesson. Next.js, Spring Boot, LLMs.
 - **Yloo Trips.** Travel booking with part payments. Spring Boot, Next.js, Cloud Run. [ylootrips.com](https://www.ylootrips.com)
-- **Prenew365.** Used-car evaluation and dealer auctions; I built the front end. [Live site](https://pre-new-frontend.vercel.app)
 
 ### Small decisions I'd defend in a code review
 

@@ -391,10 +391,8 @@ def _candles():
     return out
 
 
-def t_candles(s):
-    tile_head(s, SKY, INK, "#3B4B77", "UNIVEST  /  MARKET DATA", "Candles and live prices",
-              "Candles from one minute up to monthly. Trade cards refuse a live price older than five seconds.")
-    s.open(0, 150)
+def i_candles(s):
+    s.open(-10, 6)
     up, down = "#0C8A5D", "#D93A25"
     one = _candles()
     group = lambda cs: (cs[0][0], max(c[1] for c in cs), min(c[2] for c in cs), cs[-1][3])
@@ -431,56 +429,12 @@ def t_candles(s):
     s.close()
 
 
-def t_algo(s):
-    tile_head(s, INK, PAPER, "#8F9BB0", "UNIVEST  /  ALGO TRADING", "Algo trading",
-              "Strategy baskets, plans, orders and positions, plus the CMS screens the team runs them from.", edge=INK3)
-    s.open(0, 150)
-    xs = [24, 119.6, 215.3, 311]
-    for x, t in zip(xs, ("BASKET", "PLAN", "ORDERS", "POSITIONS")):
-        s.text("M", 10.5, t, x, 9, "#8F9BB0", track=.8)
-        s.rect(x, 20, 80, 156, INK2, 10)
-    for x in xs[:3]:
-        s.line(f"M{x + 84} 98h8m-4-4l4 4l-4 4", "#8F9BB0", 1.8)
-    x = xs[0]  # basket: legs, long and short
-    for k, (upw, wd) in enumerate(((1, 34), (0, 26), (1, 40), (0, 30))):
-        y = 36 + k * 34
-        col = GREEN if upw else VERM
-        s.shape(f"M{x + 12} {y + 13}l7-11l7 11z" if upw else f"M{x + 12} {y + 2}l7 11l7-11z", col)
-        s.rect(x + 32, y + 3, wd, 4.5, PAPER, 2)
-        s.rect(x + 32, y + 11, wd * .6, 4.5, "#5B6880", 2)
-    x = xs[1]  # plans: three tiers, one chosen
-    for k, (h, on) in enumerate(((30, 0), (42, 1), (34, 0))):
-        y = (34, 72, 122)[k]
-        s.rect(x + 10, y, 60, h, MARI if on else "none", 7, "" if on else 'stroke="#5B6880" stroke-width="1.6"')
-        s.rect(x + 18, y + 9, 26, 4.5, INK if on else PAPER, 2)
-        s.rect(x + 18, y + 18, 40, 4.5, INK if on else "#5B6880", 2, 'opacity=".6"' if on else "")
-    x = xs[2]  # orders: pending turns filled
-    for k in range(5):
-        y = 38 + k * 27
-        if k >= 3:
-            c = s.anim(f"0%,35%{{fill:{MARI}}}50%,100%{{fill:{GREEN}}}", f"4s linear {(k - 3) * 1.2:.1f}s infinite")
-            s.add(f'<circle class="{c}" cx="{x + 17}" cy="{y + 6}" r="5.5" fill="{MARI}"/>')
-        else:
-            s.circle(x + 17, y + 6, 5.5, GREEN)
-        s.rect(x + 30, y + 1, (34, 28, 38, 24, 32)[k], 4.5, PAPER, 2)
-        s.rect(x + 30, y + 9, (20, 30, 18, 26, 22)[k], 4.5, "#5B6880", 2)
-    x = xs[3]  # positions: around a zero line
-    s.line(f"M{x + 10} 104h60", "#5B6880", 1.4)
-    for k, v in enumerate((34, -18, 52, 22, -30)):
-        bx = x + 12 + k * 11.6
-        c = s.anim("0%,100%{transform:scaleY(1)}50%{transform:scaleY(" + str((.7, 1.25, .85, 1.2, .75)[k]) + ")}", f"{3 + k * .4:.1f}s ease-in-out infinite", f"transform-box:fill-box;transform-origin:{'bottom' if v > 0 else 'top'}")
-        s.add(f'<rect class="{c}" x="{n(bx)}" y="{104 - v if v > 0 else 104}" width="8" height="{abs(v)}" rx="2" fill="{GREEN if v > 0 else VERM}"/>')
-    s.close()
-
-
 TILES = [("crm", t_crm, "Support and sales CRM: leads pass through a router into weighted agent queues."),
          ("mf", t_mf, "Mutual-fund investing: lumpsum, SIP, switch and redeem orders travel in a SOAP envelope to BSE StarMF and a status comes back."),
          ("recon", t_recon, "Reconciliation: rows from the registrar feed compared with our books, with a units mismatch and a NAV mismatch flagged."),
          ("ads", t_ads, "Ads rule engine: conditions joined by OR and AND decide whether an ad is shown."),
          ("otp", t_otp, "One-tap sign-in: one tap first, OTP if it fails, with a kill switch and cohorts."),
-         ("ban", t_ban, "F&O ban list: two feeds are cross-checked and the list is published at 08:00 IST, skipping holidays."),
-         ("candles", t_candles, "Market data: one-minute candles roll up into larger candles; a live price goes stale after five seconds."),
-         ("algo", t_algo, "Algo trading: basket, plan, orders and positions.")]
+         ("ban", t_ban, "F&O ban list: two feeds are cross-checked and the list is published at 08:00 IST, skipping holidays.")]
 
 
 def work(i, wide):
@@ -633,43 +587,66 @@ def i_vaani(s):
     s.text("S", 14.5, "Send the invite", 224, 272, n9)
 
 
-def i_prenew(s):
-    navy2, brand, gold, pale = "#1E3667", "#4560D6", "#F59E0B", "#DBE3FB"
-    s.rect(0, 0, IW, 170, navy2, 16)
-    s.line("M30 146H390", "#93A6EF", 2, 'stroke-dasharray="14 10" opacity=".7"')
-    s.shape("M50 124L58 98Q62 86 82 82L146 74L184 44Q192 38 206 38H276Q290 38 300 46L336 76L372 84Q390 88 390 104V124Z", "#EEF2FD")
-    s.shape("M198 48L164 76H238V48Z", "#93A6EF")
-    s.shape("M248 48V76H322L294 48Z", "#93A6EF")
-    s.line("M243 78V122", navy2, 1.6, 'opacity=".5"')
-    s.rect(372, 96, 18, 9, VERM, 3)
-    s.rect(50, 100, 14, 9, gold, 3)
-    for cx in (124, 320):
-        s.circle(cx, 124, 24, INK)
-        s.circle(cx, 124, 11, pale)
-    for k, (x, y) in enumerate(((104, 88), (238, 42), (276, 100), (320, 124))):
-        ring = s.anim("0%{transform:scale(.5);opacity:1}80%,100%{transform:scale(2.3);opacity:0}", f"2.8s ease-out {k * .7:.1f}s infinite", "transform-box:fill-box;transform-origin:center")
-        s.add(f'<circle class="{ring}" cx="{x}" cy="{y}" r="9" fill="none" stroke="{gold}" stroke-width="2.4" opacity="0"/>')
-        s.circle(x, y, 9, gold, f'stroke="{navy2}" stroke-width="2.5"')
-        s.text("X", 10, str(k + 1), x, y + 3.6, INK, "middle")
-    s.rect(0, 184, 200, 128, "#fff", 14)
-    s.text("M", 10.5, "EVALUATION", 16, 208, "#52607F", track=.8)
-    for k, (t, ok) in enumerate((("Engine", 1), ("Body", 1), ("Glass", 1), ("Tyres", 0))):
-        y = 230 + k * 21.5
-        s.text("X", 10, str(k + 1), 16, y, "#52607F")
-        s.text("S", 14, t, 32, y, INK)
-        s.circle(178, y - 5, 8, "#10B981" if ok else gold)
-        s.add(check(178, y - 5, .8, "#fff", 2) if ok else f'<path d="M178 {y - 9.5}v5.5M178 {y - .7}v.2" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>')
-    s.rect(220, 184, 200, 128, brand, 14)
-    s.text("M", 10.5, "DEALER AUCTION", 236, 208, pale, track=.8)
-    for k, h in enumerate((22, 34, 44, 58, 70)):
-        x = 238 + k * 27
-        last = k == 4
-        c = s.anim("0%,100%{transform:scaleY(1)}50%{transform:scaleY(.82)}", "2.6s ease-in-out infinite", "transform-box:fill-box;transform-origin:bottom") if last else ""
-        s.add(f'<rect class="{c}" x="{x}" y="{298 - h}" width="19" height="{h}" rx="4" fill="{gold if last else pale}"/>')
-    s.text("X", 10, "TOP BID", 404, 222, gold, "end", track=.5)
+def i_algo(s):
+    mute, edge = "#8F9BB0", "#2C3647"
+    s.rect(0, 0, IW, 178, INK2, 16)
+    s.rect(262, 0, IW - 262, 178, "#232D3D", 16)
+    s.rect(262, 0, 20, 178, "#232D3D")
+    s.line("M262 14V164", mute, 1.4, 'stroke-dasharray="2 6"')
+    s.text("M", 10.5, "BACKTEST", 16, 26, mute, track=.8)
+    live = s.anim("0%,100%{opacity:1}50%{opacity:.25}", "1.8s ease-in-out infinite")
+    s.add(f'<circle class="{live}" cx="280" cy="22" r="4.5" fill="{VERM}"/>')
+    s.text("X", 10.5, "LIVE", 291, 26, PAPER, track=.8)
+    s.text("M", 9.5, "ILLUSTRATIVE", IW - 14, 26, mute, "end", track=.5)
+    index = "M16 146L52 138L84 142L118 130L150 136L186 122L222 128L262 116L300 122L340 108L392 104"
+    s.line(index, "#5B6880", 2, 'stroke-dasharray="5 6"')
+    pts = [(16, 146), (40, 130), (62, 136), (88, 112), (112, 122), (140, 98), (166, 110), (194, 84), (222, 98), (262, 74), (290, 86), (320, 62), (346, 74), (392, 50)]
+    line = "M" + "L".join(f"{x} {y}" for x, y in pts)
+    s.shape(line + "V164H16Z", MARI, 'opacity=".13"')
+    s.line(line, MARI, 3)
+    for k in (3, 7, 11):  # exits at local highs, entries at local lows
+        x, y = pts[k]
+        s.shape(f"M{x - 6} {y - 19}h12l-6 9z", VERM)
+    for k in (2, 6, 10):
+        x, y = pts[k]
+        s.shape(f"M{x - 6} {y + 19}h12l-6 -9z", GREEN)
+    mover(s, pts, "9s linear infinite", dot(5, PAPER), rest=1)
+    ring = s.anim("0%{transform:scale(.6);opacity:1}80%,100%{transform:scale(2.6);opacity:0}", "2.4s ease-out infinite", "transform-box:fill-box;transform-origin:center")
+    s.add(f'<circle class="{ring}" cx="392" cy="50" r="7" fill="none" stroke="{MARI}" stroke-width="2.4" opacity="0"/>')
+    s.circle(392, 50, 6, MARI)
+    cw = 130
+    for x, t in zip((0, 145, 290), ("BASKET", "ORDERS", "POSITIONS")):
+        s.rect(x, 192, cw, 120, INK2, 14)
+        s.text("M", 10.5, t, x + 14, 215, mute, track=.8)
+    for k, (on, w) in enumerate(((1, 40), (1, 52), (0, 34))):  # strategies, switched on or off
+        y = 228 + k * 26
+        s.rect(14, y + 4, w, 6, PAPER if on else "#5B6880", 3)
+        s.rect(88, y - 1, 28, 16, GREEN if on else edge, 8)
+        s.circle(108 if on else 96, y + 7, 5.5, PAPER if on else mute)
+    for k, w in enumerate((50, 62, 44)):  # pending turns filled
+        y = 235 + k * 26
+        if k == 2:
+            c = s.anim(f"0%,35%{{fill:{MARI}}}50%,100%{{fill:{GREEN}}}", "4s linear infinite")
+            s.add(f'<circle class="{c}" cx="165" cy="{y}" r="6" fill="{MARI}"/>')
+        else:
+            s.circle(165, y, 6, GREEN)
+        s.rect(180, y - 6, w, 5, PAPER, 2.5)
+        s.rect(180, y + 3, w * .6, 5, "#5B6880", 2.5)
+    s.line("M304 268H406", "#5B6880", 1.4)
+    for k, v in enumerate((26, -16, 38, 18, -24, 30)):
+        c = s.anim("0%,100%{transform:scaleY(1)}50%{transform:scaleY(" + str((.7, 1.2, .85, 1.25, .75, 1.1)[k]) + ")}", f"{3 + k * .4:.1f}s ease-in-out infinite", f"transform-box:fill-box;transform-origin:{'bottom' if v > 0 else 'top'}")
+        s.add(f'<rect class="{c}" x="{306 + k * 17}" y="{268 - v if v > 0 else 268}" width="11" height="{abs(v)}" rx="2.5" fill="{GREEN if v > 0 else VERM}"/>')
 
 
 FEATURES = [
+    dict(key="algo", bg=INK, fg=PAPER, dim="#8F9BB0", tfont="D", tsize=58, title="Algo trading", draw=i_algo, edge=INK3,
+         tag="UNIVEST  /  ALGO TRADING", text="Strategies grouped into baskets, from backtest to live orders, positions and P&L. I also build the CMS screens the team runs them from.",
+         stack="JAVA  /  SPRING BOOT  /  REACT", go=None, pill=None,
+         alt="Algo trading at Univest: an illustrative strategy curve running from backtest into live, with a basket of strategies switched on and off, orders filling and open positions."),
+    dict(key="market", bg=SKY, fg=INK, dim="#3A4A66", tfont="H", tsize=34, title="Candles and live prices", draw=i_candles, ih=196,
+         tag="UNIVEST  /  MARKET DATA", text="Candles from one minute up to monthly. Trade cards refuse a live price older than five seconds.",
+         stack="MONGODB  /  STOMP", go=None, pill=None,
+         alt="Market data: one-minute candles roll up into larger candles; a live price goes stale after five seconds."),
     dict(key="bespoke", bg="#B4552D", fg="#F7F4EF", dim="#F3D2C2", tfont="F", tsize=54, title="BeSpoke", draw=i_bespoke,
          tag="AFTER WORK  /  LIVE", text="Interior design from the first enquiry to the final invoice. Homeowners, designers, vendors and admins each get their own portal, and there are two Flutter apps.",
          stack="SPRING BOOT  /  NEXT.JS  /  FLUTTER", go="bespokedesign.in", pill=("#F7F4EF", "#1C1917"),
@@ -686,19 +663,16 @@ FEATURES = [
          tag="AFTER WORK  /  LIVE", text="Travel booking with part payments: pay some of the trip now and the rest later.",
          stack="SPRING BOOT  /  NEXT.JS  /  CLOUD RUN", go="ylootrips.com", pill=(MARI, INK),
          alt="Yloo Trips: a trip ticket with a part-payment bar, paid now and the rest later. Opens ylootrips.com."),
-    dict(key="prenew", bg="#16294F", fg="#FFFFFF", dim="#BCC9F6", tfont="D", tsize=58, title="Prenew365", draw=i_prenew, edge="#2A4072",
-         tag="AFTER WORK  /  FRONT END", text="Used-car evaluation and dealer auctions. I built the front end.",
-         stack="NEXT.JS  /  TYPESCRIPT", go="pre-new-frontend.vercel.app", pill=("#F59E0B", INK),
-         alt="Prenew365: a car with numbered inspection points, an evaluation checklist and a dealer auction with rising bids. Opens the site."),
 ]
 
 
 def feature(f, wide):
+    ih = f.get("ih", IH)
     tw = 326 if wide else TW - 48
     x = 38 if wide else 24
     lines = wrap("B", 16, f["text"], tw)
     if wide:
-        W, H = WIDE, IH + 48
+        W, H = WIDE, ih + 48
         block = f["tsize"] * .98 + 34 + len(lines) * 23 + 8 + (56 if f["go"] else 4)
         y_tag = (H - block) / 2 + 6
         y_title = y_tag + f["tsize"] * .98
@@ -711,7 +685,7 @@ def feature(f, wide):
     if not wide:
         y_ill = (y_pill + 34 if f["go"] else y_stack + 26)
         k = (TW - 48) / IW
-        H = y_ill + IH * k + 24
+        H = y_ill + ih * k + 24
     s = Svg(W, H)
     panel(s, 0, 0, W, H, f["bg"], edge=f.get("edge"))
     s.text("M", 12, f["tag"], x, y_tag, f["dim"], track=.8)
@@ -768,7 +742,7 @@ def main():
         sfx = "" if wide else "-narrow"
         alts["hero"] = write("hero" + sfx, hero(wide))
         alts["stack"] = write("stack" + sfx, stack(wide))
-        for i in range(4):
+        for i in range(len(TILES) // 2):
             alts[f"work-{i + 1}"] = write(f"work-{i + 1}{sfx}", work(i, wide))
         for f in FEATURES:
             alts[f["key"]] = write(f["key"] + sfx, feature(f, wide))
