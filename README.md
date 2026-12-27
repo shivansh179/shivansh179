@@ -1,95 +1,63 @@
-<div align="center">
-  <h1>Shivansh Shukla 👨‍💻 | Full-Stack Developer</h1>
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=28&duration=4000&pause=500&color=F7C53A&center=true&vCenter=true&multiline=true&width=800&height=80&lines=Welcome+to+My+GitHub+Space!+🌟;I+Build+Innovative+Tech+Solutions;Code.+Innovate.+Repeat.+" alt="Typing SVG" />
-</div>
+<p align="center"><a href="https://shivansh-shukla.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/hero-narrow.svg"><img src="assets/hero.svg" width="100%" alt="Shivansh Shukla. I build the systems behind investing. 1,919 commits since February 2025, one bar per week."></picture></a></p>
 
-<div align="center">
-  <img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="600px" height="300px">
-</div>
+I'm Shivansh, a software engineer at [Univest](https://univest.in), an Indian investing and broking platform. I joined as an intern in January 2025 and stayed. Most of what I write lives in private repos, so this page draws it instead: each tile below is a small working picture of one system.
 
----
+<p><picture><source media="(max-width: 600px)" srcset="assets/stack-narrow.svg"><img src="assets/stack.svg" width="100%" alt="My stack as layers, from screens down to cloud: screens: TypeScript, React, Next.js, Flutter, Dart; services: Java 17, Spring Boot, Python, FastAPI, WebSockets / STOMP; ai: Claude API, MCP; data + streams: PostgreSQL, MongoDB, Redis, Kafka, Flyway; cloud: AWS, GCP, Docker."></picture></p>
 
-<div style="display: flex; flex-direction: column; gap: 10px;">
+### At work: the systems behind the screen
 
-  <h2>👩‍💻 About Me</h2>
+Backend and full stack at Univest: Java and Spring Boot underneath, React in the internal tools.
 
-  <p>🎓 <strong>B.Tech in Computer Science and Engineering</strong> | SRM University (Current SGPA: 8.54)</p>
-  <p>💻 <strong>Proficient in:</strong> HTML, CSS, JavaScript, React.js, Next.js, Tailwind CSS, Node.js, Express, MongoDB, Firebase, and more.</p>
-  <p>🛠️ <strong>Internship Experience:</strong> Software Developer at VarsityPro and Data Science Intern at Skolor.</p>
-  <p>🚀 <strong>Projects:</strong> Developed solutions like a Decentralized Voting System, College Incubation Cell Website, and Food Allergy Detector.</p>
-  <p>🌍 Love solving <strong>real-world problems</strong> with innovative tech solutions.</p>
-  <p>📚 Constantly learning and growing with a focus on Blockchain, FinTech, and Data Science!</p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/work-1-narrow.svg"><img src="assets/work-1.svg" width="100%" alt="Support and sales CRM: leads pass through a router into weighted agent queues. Mutual-fund investing: lumpsum, SIP, switch and redeem orders travel in a SOAP envelope to BSE StarMF and a status comes back."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/work-2-narrow.svg"><img src="assets/work-2.svg" width="100%" alt="Reconciliation: rows from the registrar feed compared with our books, with a units mismatch and a NAV mismatch flagged. Ads rule engine: conditions joined by OR and AND decide whether an ad is shown."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/work-3-narrow.svg"><img src="assets/work-3.svg" width="100%" alt="One-tap sign-in: one tap first, OTP if it fails, with a kill switch and cohorts. F&amp;O ban list: two feeds are cross-checked and the list is published at 08:00 IST, skipping holidays."></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/work-4-narrow.svg"><img src="assets/work-4.svg" width="100%" alt="Market data: one-minute candles roll up into larger candles; a live price goes stale after five seconds. Algo trading: basket, plan, orders and positions."></picture></p>
 
-</div>
+<details>
+<summary>The same eight systems, in words</summary>
+<br>
 
----
+- **Support and sales CRM.** Weighted queues decide which agent gets which lead, when to follow up and when to stop calling. Millions of tickets run through it.
+- **Mutual-fund investing.** Lumpsum, SIP, switch and redemption orders through BSE StarMF, on a SOAP client I wrote by hand.
+- **Reconciliation.** Reads the KFintech and CAMS feeds and shows which folio, unit or NAV disagrees with our books.
+- **Ads rule engine.** Who sees which ad, where and how often, written as JSON trees of AND / OR conditions and changed without an app release.
+- **One-tap sign-in.** OTPless first, a normal OTP as the fallback, rolled out by cohort behind a kill switch.
+- **F&O ban list.** Two independent feeds, cross-checked and published at 08:00 IST. It knows the market holidays.
+- **Market data.** A candle pipeline from one minute up to monthly, and live-price trade cards over STOMP that refuse a price older than five seconds.
+- **Algo trading.** Strategy baskets, plans, orders and positions, plus the CMS screens the team runs them from.
 
-<h2>✨ Skills & Tech Stack</h2>
-<p align="center">
-  <img src="https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white">
-  <img src="https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white">
-  <img src="https://img.shields.io/badge/JavaScript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black">
-  <img src="https://img.shields.io/badge/React-%2361DAFB.svg?style=for-the-badge&logo=react&logoColor=black">
-  <img src="https://img.shields.io/badge/Next.js-%23000000.svg?style=for-the-badge&logo=nextdotjs&logoColor=white">
-  <img src="https://img.shields.io/badge/TailwindCSS-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white">
-  <img src="https://img.shields.io/badge/Node.js-%23339933.svg?style=for-the-badge&logo=node.js&logoColor=white">
-  <img src="https://img.shields.io/badge/Express-%23000000.svg?style=for-the-badge&logo=express&logoColor=white">
-  <img src="https://img.shields.io/badge/MongoDB-%2347A248.svg?style=for-the-badge&logo=mongodb&logoColor=white">
-  <img src="https://img.shields.io/badge/Firebase-%23FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black">
-  <img src="https://img.shields.io/badge/PostgreSQL-%23336791.svg?style=for-the-badge&logo=postgresql&logoColor=white">
-  <img src="https://img.shields.io/badge/UI%2FUX-%23081A24.svg?style=for-the-badge&logo=figma&logoColor=white">
+</details>
+
+### After work: things I built end to end
+
+Click a picture to open the project.
+
+<p><a href="https://bespokedesign.in"><picture><source media="(max-width: 600px)" srcset="assets/bespoke-narrow.svg"><img src="assets/bespoke.svg" width="100%" alt="BeSpoke, an interior-design platform that runs from enquiry to design, quote, site work and invoice. Opens bespokedesign.in."></picture></a></p>
+<p><a href="https://github.com/shivansh179/vaani-app"><picture><source media="(max-width: 600px)" srcset="assets/vaani-narrow.svg"><img src="assets/vaani.svg" width="100%" alt="Vaani: a phone recording a conversation, and the result with a sample Hindi and English transcript, a summary and a task. Opens the app&#x27;s code."></picture></a></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/teacher-narrow.svg"><img src="assets/teacher.svg" width="100%" alt="AI Teacher: a blackboard with a chalk lesson on Pythagoras, a speaker icon, and a student&#x27;s doubt in a speech bubble."></picture></p>
+<p><a href="https://www.ylootrips.com"><picture><source media="(max-width: 600px)" srcset="assets/yloo-narrow.svg"><img src="assets/yloo.svg" width="100%" alt="Yloo Trips: a trip ticket with a part-payment bar, paid now and the rest later. Opens ylootrips.com."></picture></a></p>
+<p><a href="https://pre-new-frontend.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/prenew-narrow.svg"><img src="assets/prenew.svg" width="100%" alt="Prenew365: a car with numbered inspection points, an evaluation checklist and a dealer auction with rising bids. Opens the site."></picture></a></p>
+
+- **BeSpoke.** Interior design, enquiry to invoice. Spring Boot, Next.js, two Flutter apps. [bespokedesign.in](https://bespokedesign.in) · [partner app code](https://github.com/shivansh179/BeSpoke-Partner)
+- **Vaani.** Hindi and English conversations in; transcript, speakers, summary and tasks out. Flutter, FastAPI, Claude. Code: [app](https://github.com/shivansh179/vaani-app) · [backend](https://github.com/shivansh179/vaani-backend) · [website](https://github.com/shivansh179/vaani-web)
+- **AI Teacher.** A blackboard that writes and speaks lessons, and takes doubts mid-lesson. Next.js, Spring Boot, LLMs.
+- **Yloo Trips.** Travel booking with part payments. Spring Boot, Next.js, Cloud Run. [ylootrips.com](https://www.ylootrips.com)
+- **Prenew365.** Used-car evaluation and dealer auctions; I built the front end. [Live site](https://pre-new-frontend.vercel.app)
+
+### Small decisions I'd defend in a code review
+
+- A live price older than five seconds is not a live price, so a trade card can't be posted on it.
+- One-tap sign-in ships with a kill switch. If the provider has a bad day, everyone is back on OTP without a release.
+- Vaani tries a cloud speech model first and falls back to models on its own server, so one provider's outage doesn't cost you the recording.
+
+### Reach me
+
+<p>
+<a href="https://shivansh-shukla.vercel.app"><picture><source media="(max-width: 600px)" srcset="assets/go-portfolio-narrow.svg"><img src="assets/go-portfolio.svg" width="32%" alt="Portfolio: shivansh-shukla.vercel.app"></picture></a>
+<a href="https://www.linkedin.com/in/shivansh-shukla-01a139234"><picture><source media="(max-width: 600px)" srcset="assets/go-linkedin-narrow.svg"><img src="assets/go-linkedin.svg" width="32%" alt="LinkedIn: shivansh-shukla"></picture></a>
+<a href="mailto:shivansh.shukla.2508@gmail.com"><picture><source media="(max-width: 600px)" srcset="assets/go-email-narrow.svg"><img src="assets/go-email.svg" width="32%" alt="Email: shivansh.shukla.2508@gmail.com"></picture></a>
 </p>
 
----
+[shivansh-shukla.vercel.app](https://shivansh-shukla.vercel.app) · [LinkedIn](https://www.linkedin.com/in/shivansh-shukla-01a139234) · [shivansh.shukla.2508@gmail.com](mailto:shivansh.shukla.2508@gmail.com) · Gurugram, India
 
-<h2>🌟 Featured Projects</h2>
-
-| **Project Name**                 | **Description**                                                                   | **Tech Stack**               |
-|----------------------------------|-----------------------------------------------------------------------------------|------------------------------|
-| 🎵 **Food Allergy Detector**      | Real-time system for identifying allergens in packaged foods using barcodes.     | Next.js, Firebase, Tailwind CSS |
-| 🌍 **Decentralized Voting System** | Blockchain-based voting system ensuring transparency and security.               | Solidity, Ethereum, Web3.js  |
-| 💼 **College Incubation Cell**    | Event management and collaboration platform with 50+ users.                      | Next.js, Tailwind CSS, Firebase |
-| 🔒 **Alternative Authentication** | Multi-factor authentication system reducing dependency on OTP methods.          | JavaScript, Firebase, MongoDB |
-
-<div align="center">
-  <a href="https://portfolio-2-shivansh.vercel.app/"><strong>🌐 Visit My Portfolio</strong></a> |
-  <a href="https://github.com/shivansh179?tab=repositories"><strong>📂 View All Projects</strong></a>
-</div>
-
----
-
-<h2>📊 GitHub Stats</h2>
-
-<div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=shivansh179&show_icons=true&theme=radical&hide_border=true" width="48%">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=shivansh179&theme=radical&hide_border=true" width="48%">
-</div>
-
----
-
-<h2>🔥 Contribution Graph</h2>
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=shivansh179&theme=react-dark&bg_color=20232a&hide_border=true">
-</div>
-
----
-
-
-<h2>📬 Let's Connect</h2>
-
-<p align="center">
-  <a href="https://www.linkedin.com/in/shivansh-shukla-01a139234" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn">
-  </a>
-  <a href="mailto:prasantshukla89@gmail.com" target="_blank">
-    <img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
-  </a>
-  <a href="https://github.com/shivansh179" target="_blank">
-    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
-  </a>
-</p>
-
----
-
-> "The best way to predict the future is to create it." 🌟
+<sub>B.Tech in Computer Science, SRM University Delhi-NCR, 2021 to 2025. Before Univest I interned at VarsityPro. Every picture here is an SVG drawn by <a href="build">a Python script in this repo</a>; the bars at the top are my real weekly commit counts and nothing else is stored.</sub>
